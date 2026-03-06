@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Special Surprise 🌸</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* 🎨 THE LOOK (CSS) */
+        
+        body {
+            /* Initial simple background */
+            background: linear-gradient(135deg, #fdfcfb 0%, #ffdee9 100%);
+            transition: background 1.5s ease; /* Smooth transition */
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* Contains the floating flowers */
+            position: relative;
+        }
+
+        /* The Secret Card */
+        .card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.2);
+            width: 320px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #ff4fa3;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .flower-display {
+            font-size: 6rem; /* A big flower pops in here */
+            margin: 20px 0;
+            display: none; /* Hidden until clicked */
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        /* Message Display */
+        #special-message {
+            display: none; /* Hidden until clicked */
+            font-weight: 600;
+            color: #ff4fa3;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Buttons */
+        .btn-surprise {
+            padding: 15px 30px;
+            border: none;
+            background: linear-gradient(45deg, #ff4fa3, #ffd6ec);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(255, 79, 163, 0.3);
+        }
+
+        .btn-surprise:hover {
+            transform: scale(1.05);
+            background: #ff2d92;
+        }
+
+        .btn-back {
+            background: #555;
+            color: white;
+            width: auto;
+            margin-top: 20px;
+            display: inline-block;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+        }
+
+        /* Floating Flowers Styles */
+        .floating-flower {
+            position: absolute;
+            bottom: -50px;
+            font-size: 2rem;
+            opacity: 0.8;
+            animation: floatUp 8s infinite ease-in;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Hi Kesay! </h1>
+        <p></p>
+        
+        <div class="flower-display" id="flower">🌸</div>
+
+        <p id="special-message">✨ Flowers for you Kesay!</p>
+
+        <button class="btn-surprise" id="revealBtn" onclick="showSurprise()">Click Me</button>
+        
+        <br>
+        <a href="menu.html" class="btn-back">Back to Menu</a>
+    </div>
+
+    <script>
+        function showSurprise() {
+            const flower = document.getElementById('flower');
+            const message = document.getElementById('special-message');
+            const btn = document.getElementById('revealBtn');
+            
+            // 1. Show the main surprise elements
+            flower.style.display = 'block';
+            message.style.display = 'block';
+            
+            // 2. Change the background and button
+            document.body.style.background = "linear-gradient(135deg, #ffd6ec,#fdfcfb)";
+            btn.innerHTML = "Hope you like it!";
+            btn.disabled = true; // Prevents multiple clicks
+            btn.style.opacity = "0.7";
+
+            // 3. START THE FLOATING FLOWERS
+            startFloatingFlowers();
+        }
+
+        function createFlower() {
+            const flowerEmojis = ['🌸', '🌺', '🌻', '🌼', '💐'];
+            const flowerDiv = document.createElement('div');
+            
+            flowerDiv.classList.add('floating-flower');
+            // Pick a random flower from the list
+            flowerDiv.innerHTML = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
+            
+            // Random horizontal position
+            flowerDiv.style.left = Math.random() * 100 + "vw";
+            // Random floating duration
+            flowerDiv.style.animationDuration = (5 + Math.random() * 5) + "s";
+            
+            document.body.appendChild(flowerDiv);
+            
+            // Remove the flower after it floats away to keep the page clean
+            setTimeout(() => {
+                flowerDiv.remove();
+            }, 9000);
+        }
+
+        function startFloatingFlowers() {
+            // Create a flower immediately
+            createFlower();
+            // Then create one every 400 milliseconds
+            setInterval(createFlower, 400);
+        }
+    </script>
+
+</body>
+</html>

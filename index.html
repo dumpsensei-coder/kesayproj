@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secret For KC ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Animation for the Access Granted text */
+        .access-granted {
+            display: none;
+            color: #2ecc71; /* Success Green */
+            font-weight: 600;
+            font-size: 1.2rem;
+            animation: pulse 1s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); opacity: 0.8; }
+            to { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* Fade out effect for the login form */
+        .fade-out {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body class="center">
+
+<div class="card" id="loginCard">
+    <div id="loginContent">
+        <h1>Hello Babi</h1>
+        <p>Enter our secret code, babi</p>
+        <input type="password" id="pin" placeholder="hint:Special day po" inputmode="numeric">
+        <button onclick="checkPin()">Sure?</button>
+        <p id="error" style="color: #ff4f4f; font-size: 0.8rem; margin-top: 10px;"></p>
+    </div>
+
+    <div id="welcomeMessage" class="access-granted">
+        <div style="font-size: 3rem; margin-bottom: 10px;">🔓</div>
+        <p>Access Granted</p>
+        <h2 style="color: #ff4fa3; font-family: 'Dancing Script', cursive;">Welcome, Kesay </h2>
+    </div>
+</div>
+
+<script>
+function checkPin(){
+    let pin = document.getElementById("pin").value;
+    let loginContent = document.getElementById("loginContent");
+    let welcomeMessage = document.getElementById("welcomeMessage");
+    let error = document.getElementById("error");
+
+    if(pin === "081822"){
+        // 1. Hide the input and buttons
+        loginContent.classList.add("fade-out");
+        
+        // 2. Wait for fade out then show welcome message
+        setTimeout(() => {
+            loginContent.style.display = "none";
+            welcomeMessage.style.display = "block";
+            
+            // 3. Redirect to menu after 2 seconds
+            setTimeout(() => {
+                window.location.href = "menu.html";
+            }, 2000);
+        }, 500);
+    }
+    else {
+        error.innerText = "ngi???????";
+        // Shake animation for error
+        document.getElementById("loginCard").style.animation = "shake 0.3s";
+        setTimeout(() => {
+            document.getElementById("loginCard").style.animation = "";
+        }, 300);
+    }
+}
+</script>
+
+</body>
+</html>
